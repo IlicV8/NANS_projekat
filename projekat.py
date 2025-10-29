@@ -168,6 +168,19 @@ print("_______________________________")
 # Decision Tree model je dao bolje rezultate nego ocekivane u ovom momentu zbog dodavanja novih kolona koje su
 # podatke ucinile nelinearnim sto je bitno kod Decision Tree modela.
 
+# Računanje reziduala (grešaka)
+residuals = y_test - y_pred_dt
+
+# Prikaz histograma
+plt.figure(figsize=(8,5))
+plt.hist(residuals, bins=50, color='skyblue', edgecolor='white')
+plt.title('Histogram reziduala – Decision Tree model', color='white')
+plt.xlabel('Greška (stvarna - predviđena cena)', color='white')
+plt.ylabel('Broj vožnji', color='white')
+plt.grid(alpha=0.3)
+plt.gca().set_facecolor('black')
+plt.show()
+
 # Ridge regresija
 
 ridge_model = Ridge(alpha=1.0)
